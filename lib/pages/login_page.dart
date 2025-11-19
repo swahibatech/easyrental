@@ -4,17 +4,35 @@ import 'package:easyrental/pages/guest/screens/home_screen.dart';
 import 'package:easyrental/services/auth/auth_service.dart';
 import 'package:flutter/material.dart';
 
+/// A page that allows users to log in to the application.
+///
+/// This page contains two text fields for the user's email and password,
+/// a login button, and a link to the registration page.
 class LoginPage extends StatelessWidget {
+  /// The controller for the email text field.
   final TextEditingController _emailController = TextEditingController();
+
+  /// The controller for the password text field.
   final TextEditingController _pwController = TextEditingController();
 
+  /// A function that is called when the user taps on the "Register Now" link.
   final void Function()? onTap;
 
+  /// Creates a [LoginPage] widget.
+  ///
+  /// The [onTap] parameter is required.
   LoginPage({
-    Key? key,
+    super.key,
     required this.onTap,
   });
 
+  /// Logs the user in with the given email and password.
+  ///
+  /// This method uses the [AuthService] to sign the user in. If the login
+  /// is successful, the user is navigated to the home page. Otherwise, an
+  /// error dialog is shown.
+  ///
+  /// The [context] parameter is the build context for this widget.
   void login(BuildContext context) async {
     final authService = AuthService();
 
@@ -37,6 +55,15 @@ class LoginPage extends StatelessWidget {
   }
 
   @override
+  /// Builds the widget tree for the [LoginPage].
+  ///
+  /// This method returns a [Scaffold] that contains a [Column] of widgets.
+  /// The column contains an image, a welcome message, two text fields, a
+  /// login button, and a link to the registration page.
+  ///
+  /// The [context] parameter is the build context for this widget.
+  ///
+  /// Returns a [Widget] that represents the login page.
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.background,

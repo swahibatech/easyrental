@@ -5,10 +5,28 @@ import 'package:easyrental/services/auth/login_or_register.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+/// A widget that handles the authentication state of the user.
+///
+/// If the user is logged in, it redirects them to the appropriate home page
+/// based on their email. Otherwise, it shows the login or register page.
 class AuthGate extends StatelessWidget {
-  const AuthGate({Key? key});
+  /// Creates an [AuthGate] widget.
+  ///
+  /// The [key] parameter is optional and is used to identify this widget in
+  /// the widget tree.
+  const AuthGate({super.key});
 
   @override
+  /// Builds the widget tree for the [AuthGate].
+  ///
+  /// This method uses a [StreamBuilder] to listen to the authentication state
+  /// changes from Firebase. If the user is logged in, it redirects them to the
+  /// appropriate home page based on their email. Otherwise, it shows the login
+  /// or register page.
+  ///
+  /// The [context] parameter is the build context for this widget.
+  ///
+  /// Returns a [Widget] that represents the current authentication state.
   Widget build(BuildContext context) {
     return Scaffold(
       body: StreamBuilder(
